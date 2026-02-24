@@ -1,0 +1,41 @@
+artifact_path: model
+flavors:
+  lightgbm:
+    code: null
+    data: model.pkl
+    lgb_version: 4.4.0
+    model_class: lightgbm.sklearn.LGBMClassifier
+  python_function:
+    data: model.pkl
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.lightgbm
+    python_version: 3.11.14
+mlflow_version: 2.14.3
+model_size_bytes: 13597
+model_uuid: 1bb982619bcd4872846dd2c31a65e789
+run_id: 6200374b33764726ab0e888df76e3d3b
+signature:
+  inputs: '[{"type": "double", "name": "product_weight_g", "required": true}, {"type":
+    "double", "name": "product_volume_cm3", "required": true}, {"type": "double",
+    "name": "price", "required": true}, {"type": "double", "name": "freight_value",
+    "required": true}, {"type": "double", "name": "payment_value", "required": true},
+    {"type": "double", "name": "payment_installments", "required": true}, {"type":
+    "double", "name": "seller_lat", "required": true}, {"type": "double", "name":
+    "seller_lng", "required": true}, {"type": "double", "name": "customer_lat", "required":
+    true}, {"type": "double", "name": "customer_lng", "required": true}, {"type":
+    "double", "name": "geo_distance_km", "required": true}, {"type": "long", "name":
+    "same_state", "required": true}, {"type": "double", "name": "seller_late_rate",
+    "required": true}, {"type": "double", "name": "seller_mean_review", "required":
+    true}, {"type": "double", "name": "seller_order_count", "required": true}, {"type":
+    "double", "name": "order_item_count", "required": true}, {"type": "integer", "name":
+    "order_hour", "required": true}, {"type": "integer", "name": "order_dow", "required":
+    true}, {"type": "integer", "name": "order_month", "required": true}, {"type":
+    "double", "name": "product_category_freq", "required": true}, {"type": "double",
+    "name": "delivery_delay_days", "required": true}, {"type": "double", "name": "seller_prep_days",
+    "required": true}, {"type": "double", "name": "carrier_days", "required": true},
+    {"type": "long", "name": "is_late", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+utc_time_created: '2026-02-23 10:10:24.369422'

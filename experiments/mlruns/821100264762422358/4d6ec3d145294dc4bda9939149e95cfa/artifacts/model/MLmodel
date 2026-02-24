@@ -1,0 +1,42 @@
+artifact_path: model
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.14
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.5.1
+mlflow_version: 2.14.3
+model_size_bytes: 13596
+model_uuid: a9a1800dff8042eca0217d8e4522047b
+run_id: 4d6ec3d145294dc4bda9939149e95cfa
+signature:
+  inputs: '[{"type": "double", "name": "product_weight_g", "required": true}, {"type":
+    "double", "name": "product_volume_cm3", "required": true}, {"type": "double",
+    "name": "price", "required": true}, {"type": "double", "name": "freight_value",
+    "required": true}, {"type": "double", "name": "payment_value", "required": true},
+    {"type": "double", "name": "payment_installments", "required": true}, {"type":
+    "double", "name": "seller_lat", "required": true}, {"type": "double", "name":
+    "seller_lng", "required": true}, {"type": "double", "name": "customer_lat", "required":
+    true}, {"type": "double", "name": "customer_lng", "required": true}, {"type":
+    "double", "name": "geo_distance_km", "required": true}, {"type": "double", "name":
+    "same_state", "required": true}, {"type": "double", "name": "seller_late_rate",
+    "required": true}, {"type": "double", "name": "seller_mean_review", "required":
+    true}, {"type": "double", "name": "seller_order_count", "required": true}, {"type":
+    "double", "name": "order_item_count", "required": true}, {"type": "double", "name":
+    "order_hour", "required": true}, {"type": "double", "name": "order_dow", "required":
+    true}, {"type": "double", "name": "order_month", "required": true}, {"type": "double",
+    "name": "product_category_freq", "required": true}, {"type": "double", "name":
+    "delivery_delay_days", "required": true}, {"type": "double", "name": "seller_prep_days",
+    "required": true}, {"type": "double", "name": "carrier_days", "required": true},
+    {"type": "double", "name": "is_late", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+utc_time_created: '2026-02-23 10:17:51.743083'
