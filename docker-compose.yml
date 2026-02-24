@@ -1,0 +1,28 @@
+services:
+  mlflow:
+    build: 
+      context: .
+      dockerfile: Dockerfile.mlflow
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:///mlflow/mlflow.db --serve-artifacts --artifacts-destination /mlflow/artifacts
+    volumes:
+      - ./experiments/mlflow:/mlflow
+    ports:
+      - "7777:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 600s
+
+  api:
+    build: .
+    ports:
+      - "8888:8000"
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    volumes:
+      - ./experiments:/app/experiments
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
